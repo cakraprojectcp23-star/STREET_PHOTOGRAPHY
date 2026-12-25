@@ -50,5 +50,5 @@ async function loginGithub() {
 // LOGOUT
 async function logout() {
   await supabaseClient.auth.signOut();
-  location.href = "index.html";
+  location.href = "dashboard.html";
 }
