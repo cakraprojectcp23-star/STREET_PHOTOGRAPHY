@@ -40,7 +40,7 @@ async function loginGithub() {
   const { error } = await supabaseClient.auth.signInWithOAuth({
     provider: "github",
     options: {
-      redirectTo: "https://cakraprojectcp23-star.github.io/STREET_PHOTOGRAPHY/index.html"
+      redirectTo: "https://cakraprojectcp23-star.github.io/STREET_PHOTOGRAPHY/dashboard.html"
     }
   });
 
