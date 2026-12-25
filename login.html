@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — STREET PHOTOGRAPHY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+.login{width:100%;max-width:390px;background:#151515;border:1px solid #333;padding:32px;border-radius:15px}
+h1{font-size:25px;letter-spacing:2px;margin-bottom:8px}
+p{color:#aaa;font-size:13px;margin-bottom:25px}
+input{width:100%;padding:14px;margin:7px 0;background:#222;border:1px solid #444;border-radius:7px;color:white}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:7px;background:#c52222;color:white;font-weight:bold;cursor:pointer}
+.github{background:#292929;border:1px solid #555}
+a{color:#e44;text-decoration:none}
+.small{text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="login">
+<h1>STREET PHOTOGRAPHY</h1>
+<p>CAKRA HIKARI • PHOTO COMMUNITY</p>
+
+<input id="email" type="email" placeholder="Alamat Email">
+<input id="password" type="password" placeholder="Password">
+
+<button onclick="handleLogin()">LOGIN EMAIL</button>
+<button class="github" onclick="loginGithub()">LOGIN DENGAN GITHUB</button>
+
+<div class="small">
+<p>Belum punya akun? <a href="#" onclick="handleRegister();return false">Daftar sekarang</a></p>
+<a href="index.html">Kembali ke galeri</a>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="auth.js"></script>
+<script>
+async function handleLogin(){
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+if(!email||!password)return alert("Isi email dan password.");
+await loginEmail(email,password);
+}
+async function handleRegister(){
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
+if(!email||!password)return alert("Isi email dan password.");
+await registerEmail(email,password);
+}
+</script>
+</body>
+</html>
