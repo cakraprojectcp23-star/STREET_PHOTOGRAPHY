@@ -56,8 +56,49 @@
   <script src="auth.js"></script>
 
   <script>
-    async function checkLogin() {
-      const { data } = await supabaseClient.auth.getSession();
+    
+async function checkLogin() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    location.href = "login.html";
+    return;
+  }
+
+  const user = data.session.user;
+
+  const { data: profile, error: profileError } =
+    await supabaseClient
+      .from("profiles")
+      .select("role, approval_status, is_active")
+      .eq("id", user.id)
+      .single();
+
+  if (profileError || !profile || !profile.is_active) {
+    alert("Akun tidak aktif atau profil belum tersedia.");
+    await supabaseClient.auth.signOut();
+    location.href = "login.html";
+    return;
+  }
+
+  if (
+    profile.role !== "admin" &&
+    profile.approval_status !== "approved"
+  ) {
+    alert("Akun kamu masih menunggu persetujuan Admin CAKRA HIKARI.");
+    await supabaseClient.auth.signOut();
+    location.href = "login.html";
+    return;
+  }
+
+  document.getElementById("user-email").textContent =
+    user.email || "Akun Fotografer";
+
+  document.getElementById("user-email").textContent +=
+    " — " + (profile.role === "admin" ? "SUPER ADMIN" : "FOTOGRAFER");
+}
+
+checkLogin();
 
       if (!data.session) {
         location.href = "login.html";
